@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brand DB">
+<title>Brand Identity — Damien Bourdin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep-earth: #1A1410;
+  --charcoal: #2A2320;
+  --warm-brown: #5C3A1E;
+  --terra-cotta: #A0522D;
+  --forest: #2D3B2D;
+  --gold: #C5993A;
+  --copper: #B87333;
+  --amber: #D4A55A;
+  --light-gold: #E8D5A3;
+  --cream: #F5F0E8;
+  --warm-white: #FAF7F2;
+  --sand: #D9CFC0;
+  --stone: #8B8178;
+  --ash: #6B6560;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--warm-white);
+  color: var(--deep-earth);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: var(--deep-earth);
+  position: sticky; top: 0; z-index: 100;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 1px solid rgba(197,153,58,0.2);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: none; border: none;
+  padding: 14px 18px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: 0.18em;
+  color: var(--stone); cursor: pointer;
+  text-transform: uppercase; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s;
+}
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+.tab-btn:hover { color: var(--light-gold); }
+
+/* Sections */
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp 0.4s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.section { padding: 40px 24px; border-bottom: 1px solid var(--light-gold); }
+.section.dark { background: var(--deep-earth); border-bottom: none; }
+.section .inner { max-width: 860px; margin: 0 auto; }
+
+.label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: 0.3em;
+  color: var(--copper); text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.dark .label { color: var(--gold); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(160deg, #1A1410 0%, #2D3B2D 40%, #1A1410 70%, #2A2320 100%);
+  padding: 48px 24px 40px; position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 70% 20%, rgba(197,153,58,0.08) 0%, transparent 60%);
+}
+.hero .inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 7vw, 44px); font-weight: 900;
+  color: var(--cream); line-height: 1.1; margin-bottom: 8px;
+}
+.hero .sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; color: var(--amber); font-style: italic; font-weight: 300;
+  margin-bottom: 24px;
+}
+.hero .badge {
+  display: inline-block; border: 1px solid rgba(197,153,58,0.3);
+  padding: 7px 18px; font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: 0.25em; color: var(--gold);
+}
+
+/* Color Swatches */
+.swatches { display: flex; flex-wrap: wrap; gap: 24px; }
+.swatch { text-align: center; cursor: pointer; }
+.swatch-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  margin: 0 auto 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+.swatch-circle:hover { transform: scale(1.12); }
+.swatch-circle.bordered { border: 1px solid var(--sand); }
+.swatch-name {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--warm-brown);
+}
+.dark .swatch-name { color: var(--light-gold); }
+.swatch-hex { font-size: 10px; color: var(--stone); margin-top: 2px; }
+.swatch-copied { color: var(--gold) !important; font-weight: 600; }
+
+/* Typography Specimen */
+.type-block { margin-bottom: 40px; }
+.type-block:last-child { margin-bottom: 0; }
+.type-meta { font-size: 11px; color: var(--stone); margin-top: 4px; }
+.type-sample-display {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 6vw, 48px); font-weight: 900;
+  color: var(--deep-earth); line-height: 1.1;
+}
+.type-sample-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 5vw, 40px); font-weight: 300;
+  color: var(--deep-earth); line-height: 1.2; font-style: italic;
+}
+.type-sample-accent {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 4vw, 28px); font-weight: 600;
+  color: var(--deep-earth); letter-spacing: 0.1em;
+}
+.type-sample-body {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: clamp(22px, 3.5vw, 28px); font-weight: 300;
+  color: var(--deep-earth); line-height: 1.2;
+}
+.type-example {
+  margin-top: 14px; line-height: 1.4; max-width: 600px;
+}
+
+/* Canva table */
+.canva-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.canva-card {
+  border: 1px solid rgba(197,153,58,0.2); padding: 14px;
+}
+.canva-card .role {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: 0.2em; color: var(--gold); margin-bottom: 6px;
+}
+.canva-card .font-name {
+  font-size: 14px; color: var(--cream); font-weight: 600;
+}
+.canva-card .alt { font-size: 11px; color: var(--ash); margin-top: 3px; }
+
+/* Voice cards */
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+.voice-card {
+  border-left: 2px solid var(--gold); padding-left: 18px;
+}
+.voice-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px; font-weight: 700; color: var(--deep-earth);
+  margin-bottom: 4px;
+}
+.voice-card p { font-size: 13px; color: var(--ash); line-height: 1.5; }
+
+/* Do / Don't */
+.do-dont { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.do-item, .dont-item {
+  font-size: 13px; padding: 8px 0;
+  border-bottom: 1px solid rgba(197,153,58,0.1);
+}
+.do-item { color: var(--light-gold); }
+.dont-item { color: var(--ash); text-decoration: line-through; opacity: 0.6; }
+
+/* Hook cards */
+.hook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.hook-card {
+  background: var(--deep-earth); padding: 20px;
+  border-left: 2px solid var(--gold);
+}
+.hook-card .type {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: 0.2em; color: var(--gold); margin-bottom: 10px;
+}
+.hook-card .text { font-size: 13px; color: var(--light-gold); line-height: 1.6; }
+
+/* Social mock */
+.social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.mock { position: relative; overflow: hidden; }
+.mock-label {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: 0.2em; color: var(--copper);
+  margin-top: 10px; text-align: center;
+}
+.mock-reel {
+  aspect-ratio: 9/16; max-height: 320px; width: 100%;
+  background: linear-gradient(180deg, #1A1410 0%, #2D3B2D 60%, #1A1410 100%);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+  position: relative;
+}
+.mock-reel .brand-tag {
+  position: absolute; top: 14px; left: 14px;
+  font-family: 'Cinzel', serif; font-size: 7px;
+  letter-spacing: 0.3em; color: var(--gold);
+}
+.mock-reel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 900; color: var(--cream); line-height: 1.2;
+  margin-bottom: 6px;
+}
+.mock-reel p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; color: var(--amber); font-style: italic;
+}
+.mock-quote {
+  aspect-ratio: 1/1; max-height: 320px; width: 100%;
+  background: var(--deep-earth); display: flex;
+  flex-direction: column; justify-content: center; align-items: center;
+  padding: 28px; position: relative;
+  border: 1px solid rgba(197,153,58,0.15);
+}
+.mock-quote .brand-tag {
+  position: absolute; top: 14px; left: 14px;
+  font-family: 'Cinzel', serif; font-size: 7px;
+  letter-spacing: 0.3em; color: var(--gold);
+}
+.mock-quote .q-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; color: var(--gold); line-height: 0.8; margin-bottom: 10px;
+}
+.mock-quote .q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; color: var(--cream); text-align: center;
+  line-height: 1.5; font-style: italic; max-width: 82%;
+}
+.mock-quote .q-line {
+  width: 36px; height: 1px; background: var(--gold); margin-top: 14px;
+}
+.mock-carousel {
+  aspect-ratio: 4/5; max-height: 320px; width: 100%;
+  background: var(--warm-white); display: flex;
+  flex-direction: column; justify-content: space-between;
+  padding: 20px; border: 1px solid var(--sand);
+}
+.mock-carousel .brand-tag {
+  font-family: 'Cinzel', serif; font-size: 7px;
+  letter-spacing: 0.3em; color: var(--copper); margin-bottom: 14px;
+}
+.mock-carousel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 900; color: var(--deep-earth);
+  line-height: 1.2; margin-bottom: 10px;
+}
+.mock-carousel .swipe { font-size: 11px; color: var(--ash); }
+.mock-carousel .dots { display: flex; gap: 4px; justify-content: center; }
+.mock-carousel .dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--sand);
+}
+.mock-carousel .dot.active { background: var(--gold); }
+
+/* Rules list */
+.rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+.rules-col h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px; font-weight: 700; color: var(--cream); margin-bottom: 14px;
+}
+.rule-item {
+  font-size: 12px; color: var(--sand); padding: 7px 0;
+  border-bottom: 1px solid rgba(197,153,58,0.1);
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.rule-item .bullet { color: var(--gold); font-size: 9px; margin-top: 3px; flex-shrink: 0; }
+
+/* Example cards for colors */
+.example-cards { display: flex; flex-wrap: wrap; gap: 16px; }
+.ex-card { flex: 1 1 240px; min-width: 240px; padding: 24px; }
+.ex-card.light { background: var(--warm-white); }
+.ex-card.dark-card { background: var(--charcoal); border: 1px solid rgba(197,153,58,0.15); }
+.ex-card .ex-label {
+  font-family: 'Cinzel', serif; font-size: 8px;
+  letter-spacing: 0.3em; margin-bottom: 10px;
+}
+.ex-card.light .ex-label { color: var(--copper); }
+.ex-card.dark-card .ex-label { color: var(--gold); }
+.ex-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; line-height: 1.3; margin-bottom: 6px;
+}
+.ex-card.light h3 { color: var(--deep-earth); }
+.ex-card.dark-card h3 { color: var(--cream); }
+.ex-card p { font-size: 12px; line-height: 1.5; }
+.ex-card.light p { color: var(--ash); }
+.ex-card.dark-card p { color: var(--stone); }
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+  background: var(--deep-earth); color: var(--amber);
+  padding: 7px 16px; border-radius: 2px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+}
+
+/* Values */
+.values { display: flex; flex-wrap: wrap; gap: 12px; }
+.value-chip {
+  border: 1px solid rgba(197,153,58,0.3);
+  padding: 10px 20px; font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 0.15em;
+  color: var(--light-gold); text-transform: uppercase;
+}
+
+.blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 3.5vw, 26px); line-height: 1.5;
+  font-weight: 300; max-width: 680px;
+}
+.blockquote.light { color: var(--charcoal); }
+.blockquote.dark-q { color: var(--cream); }
+
+.pull-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 3vw, 22px); line-height: 1.6;
+  font-weight: 400; font-style: italic; max-width: 620px;
+  border-left: 2px solid var(--gold); padding-left: 22px;
+  color: var(--cream);
+}
+
+.footer {
+  background: var(--deep-earth); padding: 28px 24px;
+  text-align: center; border-top: 1px solid rgba(197,153,58,0.15);
+}
+.footer span {
+  font-family: 'Cinzel', serif; font-size: 8px;
+  letter-spacing: 0.4em; color: rgba(197,153,58,0.35);
+}
+
+@media (max-width: 480px) {
+  .section { padding: 32px 16px; }
+  .hero { padding: 40px 16px 32px; }
+  .swatch-circle { width: 56px; height: 56px; }
+  .swatches { gap: 16px; }
+  .tab-btn { padding: 12px 14px; font-size: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="inner">
+    <div class="label" style="margin-bottom:14px">Brand Identity System</div>
+    <h1>DAMIEN BOURDIN</h1>
+    <p class="sub">Éveilleur de conscience · Architecte d'alignement</p>
+    <span class="badge">ARCHÉTYPE : LE SAGE-MESSAGER</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="overview">Vue d'ensemble</button>
+  <button class="tab-btn" data-tab="colors">Couleurs</button>
+  <button class="tab-btn" data-tab="typography">Typographie</button>
+  <button class="tab-btn" data-tab="voice">Voix & Ton</button>
+  <button class="tab-btn" data-tab="social">Réseaux</button>
+</nav>
+
+<!-- ========== OVERVIEW ========== -->
+<div class="panel active" id="panel-overview">
+
+  <div class="section">
+    <div class="inner">
+      <div class="label">Mission de marque</div>
+      <p class="blockquote light">« Guider les hommes vers leur vérité intérieure, leur puissance authentique et leur alignement de vie. »</p>
+    </div>
+  </div>
+
+  <div class="section dark">
+    <div class="inner">
+      <div class="label">Valeurs fondamentales</div>
+      <div class="values">
+        <span class="value-chip">Authenticité</span>
+        <span class="value-chip">Profondeur</span>
+        <span class="value-chip">Transmission</span>
+        <span class="value-chip">Alignement</span>
+        <span class="value-chip">Constance</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="inner">
+      <div class="label">Territoire sémantique</div>
+      <div class="tags">
+        <span class="tag">Masculinité consciente</span>
+        <span class="tag">Alignement de vie</span>
+        <span class="tag">Transformation identitaire</span>
+        <span class="tag">Puissance intérieure</span>
+        <span class="tag">Éveil</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section dark">
+    <div class="inner">
+      <div class="label">Promesse de marque</div>
+      <p class="pull-quote">« Je te guide vers la version la plus vraie, la plus entière, la plus puissante de toi-même. »</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== COLORS ========== -->
+<div class="panel" id="panel-colors">
+
+  <div class="section">
+    <div class="inner">
+      <div class="label">Palette principale — Fondation</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ash);margin-bottom:28px;line-height:1.6">Terres sombres et profondes — enracinement, autorité, stabilité. Clique sur un cercle pour copier le code hex.</p>
+      <div class="swatches" id="swatches-main">
+        <div class="swatch" onclick="copyHex(this,'#1A1410')"><div class="swatch-circle" style="background:#1A1410"></div><div class="swatch-name">Terre Profonde</div><div class="swatch-hex">#1A1410</div></div>
+        <div class="swatch" onclick="copyHex(this,'#2A2320')"><div class="swatch-circle" style="background:#2A2320"></div><div class="swatch-name">Charbon Chaud</div><div class="swatch-hex">#2A2320</div></div>
+        <div class="swatch" onclick="copyHex(this,'#5C3A1E')"><div class="swatch-circle" style="background:#5C3A1E"></div><div class="swatch-name">Brun Ancestral</div><div class="swatch-hex">#5C3A1E</div></div>
+        <div class="swatch" onclick="copyHex(this,'#A0522D')"><div class="swatch-circle" style="background:#A0522D"></div><div class="swatch-name">Terre Cuite</div><div class="swatch-hex">#A0522D</div></div>
+        <div class="swatch" onclick="copyHex(this,'#2D3B2D')"><div class="swatch-circle" style="background:#2D3B2D"></div><div class="swatch-name">Forêt Sacrée</div><div class="swatch-hex">#2D3B2D</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section dark">
+    <div class="inner">
+      <div class="label">Accents — Lumière intérieure</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--stone);margin-bottom:28px;line-height:1.6">Or et cuivre — richesse intérieure, sagesse incarnée. Utilisés avec parcimonie.</p>
+      <div class="swatches">
+        <div class="swatch" onclick="copyHex(this,'#C5993A')"><div class="swatch-circle" style="background:#C5993A"></div><div class="swatch-name">Or Sacré</div><div class="swatch-hex">#C5993A</div></div>
+        <div class="swatch" onclick="copyHex(this,'#B87333')"><div class="swatch-circle" style="background:#B87333"></div><div class="swatch-name">Cuivre</div><div class="swatch-hex">#B87333</div></div>
+        <div class="swatch" onclick="copyHex(this,'#D4A55A')"><div class="swatch-circle" style="background:#D4A55A"></div><div class="swatch-name">Ambre</div><div class="swatch-hex">#D4A55A</div></div>
+        <div class="swatch" onclick="copyHex(this,'#E8D5A3')"><div class="swatch-circle" style="background:#E8D5A3"></div><div class="swatch-name">Or Clair</div><div class="swatch-hex">#E8D5A3</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="inner">
+      <div class="label">Neutres — Espaces de respiration</div>
+      <div class="swatches">
+        <div class="swatch" onclick="copyHex(this,'#FAF7F2')"><div class="swatch-circle bordered" style="background:#FAF7F2"></div><div class="swatch-name">Blanc Chaud</div><div class="swatch-hex">#FAF7F2</div></div>
+        <div class="swatch" onclick="copyHex(this,'#F5F0E8')"><div class="swatch-circle bordered" style="background:#F5F0E8"></div><div class="swatch-name">Crème</div><div class="swatch-hex">#F5F0E8</div></div>
+        <div class="swatch" onclick="copyHex(this,'#D9CFC0')"><div class="swatch-circle" style="background:#D9CFC0"></div><div class="swatch-name">Sable</div><div class="swatch-hex">#D9CFC0</div></div>
+        <div class="swatch" onclick="copyHex(this,'#8B8178')"><div class="swatch-circle" style="background:#8B8178"></div><div class="swatch-name">Pierre</div><div class="swatch-hex">#8B8178</div></div>
+        <div class="swatch" onclick="copyHex(this,'#6B6560')"><div class="swatch-circle" style="background:#6B6560"></div><div class="swatch-name">Cendre</div><div class="swatch-hex">#6B6560</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section dark">
+    <div class="inner">
+      <div class="label">Exemples d'application</div>
+      <div class="example-cards">
+        <div class="ex-card light">
+          <div class="ex-label">POST CLAIR</div>
+          <h3>Retrouve ton axe.</h3>
+          <p>La puissance ne vient pas de ce que tu fais. Elle vient de qui tu es quand tu arrêtes de faire.</p>
+        </div>
+        <div class="ex-card dark-card">
+          <div class="ex-label">POST SOMBRE</div>
+          <h3>Le silence est ton arme.</h3>
+          <p>Celui qui maîtrise le silence maîtrise sa direction. Arrête de parler. Commence à écouter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== TYPOGRAPHY ========== -->
+<div class="panel" id="panel-typography">
+
+  <div class="section">
+    <div class="inner">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ash);margin-bottom:36px;line-height:1.6">Typographies fortes, simples, architecturées. Toutes disponibles gratuitement sur Google Fonts et dans Canva.</p>
+
+      <div class="type-block">
+        <div class="label">Display — Titres principaux & accroches</div>
+        <div class="type-sample-display">Playfair Display</div>
+        <div class="type-meta">Google Fonts · Poids : 700, 900 · Titres de vidéos, couvertures, accroches Reels</div>
+        <div class="type-example" style="font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,32px);font-weight:700;color:var(--charcoal)">« Ta vérité ne se négocie pas. »</div>
+      </div>
+
+      <div class="type-block">
+        <div class="label">Heading — Sous-titres & citations</div>
+        <div class="type-sample-heading">Cormorant Garamond</div>
+        <div class="type-meta">Google Fonts · Poids : 300, 400, 600 · Citations, descriptions, texte éditorial</div>
+        <div class="type-example" style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,3vw,24px);font-weight:400;color:var(--warm-brown);font-style:italic">L'alignement n'est pas une destination. C'est une fréquence.</div>
+      </div>
+
+      <div class="type-block">
+        <div class="label">Accent — Labels & catégories</div>
+        <div class="type-sample-accent">CINZEL</div>
+        <div class="type-meta">Google Fonts · Poids : 400, 600 · Labels, catégories, navigations</div>
+        <div class="type-example" style="font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.25em">MASCULINITÉ CONSCIENTE · ALIGNEMENT · ÉVEIL</div>
+      </div>
+
+      <div class="type-block">
+        <div class="label">Body — Texte courant</div>
+        <div class="type-sample-body">Source Sans 3</div>
+        <div class="type-meta">Google Fonts · Poids : 300, 400, 600 · Descriptions, légendes, texte long</div>
+        <div class="type-example" style="font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:400;color:var(--charcoal);line-height:1.7;max-width:560px">Tu n'es pas ici pour suivre la foule. Tu es ici pour retrouver ton axe, incarner ta puissance, et bâtir une vie alignée avec ta vérité la plus profonde.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section dark">
+    <div class="inner">
+      <div class="label">Canva : Polices de substitution</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--stone);margin-bottom:20px;line-height:1.6">Polices disponibles dans Canva qui respectent l'esprit de la charte :</p>
+      <div class="canva-grid">
+        <div class="canva-card"><div class="role">Display</div><div class="font-name">Playfair Display</div><div class="alt">Alt : Libre Baskerville</div></div>
+        <div class="canva-card"><div class="role">Heading</div><div class="font-name">Cormorant</div><div class="alt">Alt : EB Garamond</div></div>
+        <div class="canva-card"><div class="role">Labels</div><div class="font-name">Cinzel</div><div class="alt">Alt : Forum</div></div>
+        <div class="canva-card"><div class="role">Body</div><div class="font-name">Source Sans Pro</div><div class="alt">Alt : Lato</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== VOICE ========== -->
+<div class="panel" id="panel-voice">
+
+  <div class="section">
+    <div class="inner">
+      <div class="label">Ton de voix</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--charcoal);margin-bottom:32px;line-height:1.5;font-style:italic;max-width:620px">« Une voix de pierre volcanique : calme en surface, brûlante en dessous. »</p>
+      <div class="voice-grid">
+        <div class="voice-card"><h3>Direct</h3><p>Pas de détours. Tu poses des mots qui tranchent.</p></div>
+        <div class="voice-card"><h3>Profond</h3><p>Tu parles aux couches profondes de l'être.</p></div>
+        <div class="voice-card"><h3>Calme</h3><p>Pierre volcanique : calme en surface, brûlant en dessous.</p></div>
+        <div class="voice-card"><h3>Incarné</h3><p>Ce n'est pas un discours, c'est une transmission d'énergie.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section dark">
+    <div class="inner">
+      <div class="label">Ce que tu dis vs ce que tu ne dis jamais</div>
+      <div class="do-dont">
+        <div>
+          <div class="label">✦ TU DIS</div>
+          <div class="do-item">Retrouve ton axe.</div>
+          <div class="do-item">Ta vérité ne se négocie pas.</div>
+          <div class="do-item">Le silence est une arme.</div>
+          <div class="do-item">Arrête de chercher. Commence à écouter.</div>
+          <div class="do-item">L'alignement, c'est ton premier succès.</div>
+          <div class="do-item">Tu es le message.</div>
+        </div>
+        <div>
+          <div class="label" style="color:var(--stone)">✗ TU NE DIS JAMAIS</div>
+          <div class="dont-item">Hack ta vie en 5 étapes.</div>
+          <div class="dont-item">Deviens un alpha.</div>
+          <div class="dont-item">Grind mode activé.</div>
+          <div class="dont-item">Les femmes veulent que...</div>
+          <div class="dont-item">Sigma male lifestyle.</div>
+          <div class="dont-item">Fais semblant jusqu'à réussir.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="inner">
+      <div class="label">Exemples d'accroches prêtes à l'emploi</div>
+      <div class="hook-grid">
+        <div class="hook-card"><div class="type">Reel / Short</div><div class="text">Tu te lèves chaque matin avec l'impression que quelque chose d'essentiel t'échappe ? C'est normal. Tu vis la vie de quelqu'un d'autre.</div></div>
+        <div class="hook-card"><div class="type">Carrousel</div><div class="text">5 signes que tu es coupé de ton feu intérieur — et comment le rallumer.</div></div>
+        <div class="hook-card"><div class="type">Post texte</div><div class="text">J'ai mis 10 ans à comprendre que le succès sans alignement, c'est juste une prison confortable.</div></div>
+        <div class="hook-card"><div class="type">Story</div><div class="text">Pose-toi cette question : est-ce que tu construis ta vie ou celle qu'on attend de toi ?</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== SOCIAL ========== -->
+<div class="panel" id="panel-social">
+
+  <div class="section">
+    <div class="inner">
+      <div class="label">Templates réseaux sociaux</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ash);margin-bottom:32px;line-height:1.6">Formats visuels principaux à reproduire dans Canva.</p>
+      <div class="social-grid">
+        <div class="mock">
+          <div class="mock-reel">
+            <span class="brand-tag">DAMIEN BOURDIN</span>
+            <h3>Arrête de chercher ta voie.</h3>
+            <p>Elle est déjà en toi.</p>
+          </div>
+          <div class="mock-label">REEL / TIKTOK · 1080×1920</div>
+        </div>
+        <div class="mock">
+          <div class="mock-quote">
+            <span class="brand-tag">DAMIEN BOURDIN</span>
+            <div class="q-mark">«</div>
+            <div class="q-text">Le succès sans alignement, c'est juste une prison confortable.</div>
+            <div class="q-line"></div>
+          </div>
+          <div class="mock-label">POST CITATION · 1080×1080</div>
+        </div>
+        <div class="mock">
+          <div class="mock-carousel">
+            <div>
+              <div class="brand-tag">DAMIEN BOURDIN</div>
+              <h3>3 signes que tu as perdu ton axe intérieur</h3>
+              <div class="swipe">Swipe pour découvrir →</div>
+            </div>
+            <div class="dots">
+              <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+          </div>
+          <div class="mock-label">CARROUSEL · 1080×1350</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section dark">
+    <div class="inner">
+      <div class="label">Règles visuelles pour Canva & CapCut</div>
+      <div class="rules-grid">
+        <div class="rules-col">
+          <h3>Canva</h3>
+          <div class="rule-item"><span class="bullet">◆</span>Fonds : #1A1410 ou #FAF7F2 — jamais de gris froid</div>
+          <div class="rule-item"><span class="bullet">◆</span>Texte principal : Playfair Display Bold</div>
+          <div class="rule-item"><span class="bullet">◆</span>Labels : Cinzel — majuscules, espacement 200+</div>
+          <div class="rule-item"><span class="bullet">◆</span>Sous-titres : Cormorant italic</div>
+          <div class="rule-item"><span class="bullet">◆</span>Accent : toujours en #C5993A (or)</div>
+          <div class="rule-item"><span class="bullet">◆</span>Marges généreuses — le vide fait partie du message</div>
+          <div class="rule-item"><span class="bullet">◆</span>Maximum 3 éléments texte par visuel</div>
+        </div>
+        <div class="rules-col">
+          <h3>CapCut</h3>
+          <div class="rule-item"><span class="bullet">◆</span>Sous-titres : blanc #F5F0E8 sur fond sombre semi-transparent</div>
+          <div class="rule-item"><span class="bullet">◆</span>Transitions : fondu lent, cut sec — jamais de wipe</div>
+          <div class="rule-item"><span class="bullet">◆</span>Musique : lo-fi ambient, cinématique sombre</div>
+          <div class="rule-item"><span class="bullet">◆</span>Couleur vidéo : légèrement désaturée, tons chauds</div>
+          <div class="rule-item"><span class="bullet">◆</span>Rythme : lent, posé, avec des pauses</div>
+          <div class="rule-item"><span class="bullet">◆</span>Intro : ton nom en Cinzel doré, 2s, fondu</div>
+          <div class="rule-item"><span class="bullet">◆</span>Outro : citation + @handle en Cormorant italic</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>BRAND IDENTITY SYSTEM · DAMIEN BOURDIN · 2026</span>
+</div>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Copy hex
+function copyHex(el, hex) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(hex);
+  } else {
+    const t = document.createElement('textarea');
+    t.value = hex; document.body.appendChild(t);
+    t.select(); document.execCommand('copy');
+    document.body.removeChild(t);
+  }
+  const hexEl = el.querySelector('.swatch-hex');
+  const orig = hexEl.textContent;
+  hexEl.textContent = '✓ Copié !';
+  hexEl.classList.add('swatch-copied');
+  setTimeout(() => { hexEl.textContent = orig; hexEl.classList.remove('swatch-copied'); }, 1500);
+}
+</script>
+
+</body>
+</html>
